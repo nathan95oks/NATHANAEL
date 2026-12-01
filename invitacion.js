@@ -3,10 +3,8 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- DATOS (edita aquí) ---------- */
-const FECHA = '2026-12-19';  // PROVISIONAL              // ej.: '2026-12-19'  (año-mes-día) — muestra calendario y cuenta regresiva
+const FECHA = '2026-12-12';              // ej.: '2026-12-19'  (año-mes-día) — muestra calendario y cuenta regresiva
 const HORA = '18:30';           // hora de la fiesta
-const HORA_ACTO = '10:00';      // PROVISIONAL: hora del acto en la universidad
-$('#hora-acto').textContent = HORA_ACTO;
 const WHATSAPP = '';           // ej.: '59170000000' — muestra la sección de confirmación
 
 /* ---------- MÚSICA ---------- */

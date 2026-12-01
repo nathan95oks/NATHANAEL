@@ -178,3 +178,8 @@ dialog[open]{display:grid;place-items:center;padding:20px}
 #lb-img{max-width:100%;max-height:86vh;border-radius:8px;box-shadow:0 0 0 2px var(--oro)}
 .close{position:absolute;top:12px;right:16px;width:48px;height:48px;font-size:2.4rem;color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important}#red{display:none}.reveal>*{opacity:1!important;transform:none!important}.reveal:not(.visible) .photo{clip-path:none}}
+
+.small-title{font-family:var(--caps);letter-spacing:.3em;font-size:1rem;color:var(--oro-claro);margin-top:.6rem}
+.big-title{margin-top:-.2rem}
+.end-photo{width:min(260px,70vw);margin:10px auto 2.4rem}
+.closing{padding-top:90px}

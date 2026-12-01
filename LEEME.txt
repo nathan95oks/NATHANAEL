@@ -1,0 +1,13 @@
+GRADUACIÓN · ING. NATHANAEL JOSHUA ALBA PEÑAFIEL — Ingeniería de Sistemas
+
+Estilo: azul noche y dorado con detalles tecnológicos (circuitos que se dibujan, red de nodos de fondo, terminal, tipografía de código).
+PORTADA: terminal que escribe "sudo graduar --ing-sistemas" con barra de progreso; birrete dorado flotando. Al tocar el birrete: se lanza al aire, cae confeti y empieza la música (Passenger, Let Her Go).
+FOTOS: foto-tesis (sin barras del celular, recortada a la cintura), foto-familia (reflejo morado eliminado). Ambas con edición tipo estudio: fondo desenfocado (efecto retrato), gradación de color cálida, nitidez, viñeta y grano fino.
+
+DATOS PROVISIONALES (cambiar al inicio de invitacion.js):
+  FECHA = '2026-12-19'   ← FICTICIA
+  HORA_ACTO = '10:00'    ← FICTICIA (acto en la Universidad Católica)
+  HORA = '18:30'         (fiesta, confirmada)
+  WHATSAPP = ''          ← al poner el número aparece la sección "¿Me acompañas?" con confirmación por WhatsApp
+
+PUBLICAR: repositorio NATHANAEL-ING; todo en la raíz (incluido .nojekyll); activar GitHub Pages.

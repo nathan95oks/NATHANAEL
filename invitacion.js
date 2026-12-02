@@ -9,17 +9,8 @@
 
 
   /* ---------- ANIMACIONES ---------- */
-  const animBtn = $('#anim-toggle');
   let animOn = !reduced;
-  const animState = () => {
-    document.body.classList.toggle('still', !animOn);
-    animBtn.setAttribute('aria-pressed', String(animOn));
-    animBtn.setAttribute('aria-label', animOn ? 'Pausar animaciones' : 'Reanudar animaciones');
-    document.querySelectorAll('#bg-commits .commit-track').forEach(t => {
-      t.style.setProperty('--spd', animOn ? t.dataset.spd + 's' : (t.dataset.spd * 7) + 's');
-    });
-  };
-  animBtn.addEventListener('click', () => { animOn = !animOn; animState(); });
+  const animState = () => { document.body.classList.toggle('still', !animOn); };
 
   /* red de nodos de fondo (tipo constelación de datos) */
   const cv = $('#red'), ctx = cv.getContext('2d');
@@ -72,7 +63,7 @@
   function makeTrack(msgs, spd, rev) {
     const t = document.createElement('div');
     t.className = 'commit-track' + (rev ? ' rev' : '');
-    t.style.setProperty('--spd', spd + 's');
+    t.style.animationDuration = spd + 's';
     [...msgs, ...msgs].forEach(m => {
       const s = document.createElement('span');
       s.className = 'commit-item'; s.textContent = m; t.appendChild(s);
@@ -82,13 +73,11 @@
   const all = [...COMMITS_A, ...COMMITS_B];
   const wrap = document.createElement('div');
   wrap.id = 'bg-commits'; wrap.setAttribute('aria-hidden', 'true');
-  const rows = Math.ceil(window.innerHeight / 28) + 2;
+  const rows = Math.min(Math.ceil(window.innerHeight / 28) + 2, 12);
   for (let i = 0; i < rows; i++) {
     const shuffled = [...all].sort(() => Math.random() - .5);
     const spd = 20 + (i % 5) * 6;
-    const tr = makeTrack(shuffled, spd, i % 2 === 1);
-    tr.dataset.spd = spd;
-    wrap.appendChild(tr);
+    wrap.appendChild(makeTrack(shuffled, spd, i % 2 === 1));
   }
   document.body.prepend(wrap);
 
@@ -113,7 +102,7 @@
     $('#cover').classList.add('opening'); if (!reduced) setTimeout(confetti, 500);
     setTimeout(() => $('#cover').classList.add('leaving'), reduced ? 50 : 1300);
     setTimeout(() => {
-      $('#cover').hidden = true; $('#invitation').hidden = false; $('#controls').hidden = false;
+      $('#cover').hidden = true; $('#invitation').hidden = false;
       document.body.classList.add('entered'); animState(); window.scrollTo(0, 0); $('.name').focus({ preventScroll: true });
       $$('.reveal').forEach(s => observer.observe(s));
     }, reduced ? 200 : 2100);

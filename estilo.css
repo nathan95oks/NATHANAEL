@@ -205,8 +205,9 @@ dialog[open]{display:grid;place-items:center;padding:20px}
 
 /* COMMIT BACKGROUND */
 #bg-commits{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:space-around;opacity:.09}
-.commit-track{display:flex;white-space:nowrap;width:max-content;animation:marquee var(--spd,28s) linear infinite}
-.commit-track.rev{animation-direction:reverse}
+.commit-track{display:flex;white-space:nowrap;width:max-content;animation:marquee var(--spd,28s) linear infinite;-webkit-animation:marquee var(--spd,28s) linear infinite;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.commit-track.rev{animation-direction:reverse;-webkit-animation-direction:reverse}
 .commit-item{font-family:var(--mono);font-size:.72rem;padding:0 22px;color:rgba(56,189,248,1);display:inline-block}
 .commit-item::after{content:" //";color:rgba(129,140,248,.5);margin-left:4px}
-@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@-webkit-keyframes marquee{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-50%,0,0)}}

@@ -7,13 +7,6 @@ const FECHA = '2026-12-12';              // ej.: '2026-12-19'  (año-mes-día) �
 const HORA = '18:30';           // hora de la fiesta
 const WHATSAPP = '';           // ej.: '59170000000' — muestra la sección de confirmación
 
-/* ---------- MÚSICA ---------- */
-const music = $('#music'), musicBtn = $('#music-toggle');
-let musicWanted = false;
-const musicState = () => { const on = !music.paused; musicBtn.setAttribute('aria-pressed', String(on)); musicBtn.setAttribute('aria-label', on ? 'Pausar música' : 'Reproducir música'); };
-music.addEventListener('play', musicState); music.addEventListener('pause', musicState);
-musicBtn.addEventListener('click', () => { if (music.paused) { musicWanted = true; music.play().catch(musicState); } else { musicWanted = false; music.pause(); } });
-document.addEventListener('visibilitychange', () => { if (document.hidden) music.pause(); else if (musicWanted) music.play().catch(musicState); });
 
 /* ---------- ANIMACIONES ---------- */
 const animBtn = $('#anim-toggle');
@@ -35,7 +28,7 @@ function net() {
       const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
       if (d < 130) { ctx.strokeStyle = `rgba(94,200,232,${(1 - d / 130) * .35})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
     }
-    for (const p of pts) { ctx.fillStyle = 'rgba(212,176,98,.8)'; ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 7); ctx.fill(); }
+    for (const p of pts) { ctx.fillStyle = 'rgba(129,140,248,.75)'; ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 7); ctx.fill(); }
   }
   requestAnimationFrame(net);
 }
@@ -60,7 +53,7 @@ const observer = new IntersectionObserver(es => es.forEach(e => { if (e.isInters
 /* ---------- ABRIR: lanzar el birrete ---------- */
 let opened = false;
 function confetti() {
-  const box = $('#confeti'), cols = ['#d4b062', '#f3dc98', '#5ec8e8', '#ffffff', '#1c3a78'];
+  const box = $('#confeti'), cols = ['#818cf8', '#c7d2fe', '#38bdf8', '#ffffff', '#152d6e'];
   for (let i = 0; i < 70; i++) {
     const c = document.createElement('i');
     c.style.cssText = `--x:${Math.random() * 100}%;--c:${cols[i % cols.length]};--d:${2.5 + Math.random() * 2.5}s;--delay:${Math.random() * .8}s;--dx:${-80 + Math.random() * 160}px;--r:${Math.random() * 900}deg`;
@@ -69,7 +62,6 @@ function confetti() {
 }
 function openInvitation() {
   if (opened) return; opened = true;
-  musicWanted = true; music.play().catch(musicState);
   $('#cover').classList.add('opening'); if (!reduced) setTimeout(confetti, 500);
   setTimeout(() => $('#cover').classList.add('leaving'), reduced ? 50 : 1300);
   setTimeout(() => {

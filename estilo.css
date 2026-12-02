@@ -187,6 +187,7 @@ main,.controls{position:relative;z-index:2}
 .slash{position:absolute;width:28px;height:2.5px;background:var(--perla);transform:rotate(-45deg) scaleX(0);transition:transform .25s}
 #anim-toggle[aria-pressed=false] .slash{transform:rotate(-45deg) scaleX(1)}
 body.still *,body.still *::before,body.still *::after{animation-play-state:paused!important}
+body.still #bg-commits .commit-track{animation-play-state:running!important}
 body.still #red{display:none}
 .still .reveal>*{opacity:1!important;transform:none!important}
 .still .photo{clip-path:none!important}
@@ -201,3 +202,11 @@ dialog[open]{display:grid;place-items:center;padding:20px}
 
 .small-title{font-family:var(--caps);letter-spacing:.3em;font-size:1rem;color:var(--violeta2);margin-top:.6rem}
 .big-title{margin-top:-.2rem}
+
+/* COMMIT BACKGROUND */
+#bg-commits{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:space-around;opacity:.09}
+.commit-track{display:flex;white-space:nowrap;width:max-content;animation:marquee var(--spd,28s) linear infinite}
+.commit-track.rev{animation-direction:reverse}
+.commit-item{font-family:var(--mono);font-size:.72rem;padding:0 22px;color:rgba(56,189,248,1);display:inline-block}
+.commit-item::after{content:" //";color:rgba(129,140,248,.5);margin-left:4px}
+@keyframes marquee{to{transform:translateX(-50%)}}

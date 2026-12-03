@@ -63,7 +63,7 @@
   function makeTrack(msgs, spd, rev) {
     const t = document.createElement('div');
     t.className = 'commit-track' + (rev ? ' rev' : '');
-    t.dataset.spd = spd;
+    t.style.animationDuration = spd + 's';
     [...msgs, ...msgs].forEach(m => {
       const s = document.createElement('span');
       s.className = 'commit-item'; s.textContent = m; t.appendChild(s);
@@ -80,15 +80,6 @@
     wrap.appendChild(makeTrack(shuffled, spd, i % 2 === 1));
   }
   document.body.prepend(wrap);
-  /* velocidad constante en px/s (misma lectura en Android e iOS, sin depender de la fuente) */
-  function setSpeeds() {
-    wrap.querySelectorAll('.commit-track').forEach(t => {
-      const w = t.scrollWidth / 2, pxs = 40 + (+t.dataset.spd - 20) * 1.9; /* 40–85 px/s */
-      t.style.animationDuration = Math.max(20, w / pxs).toFixed(1) + 's';
-    });
-  }
-  setSpeeds();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setSpeeds);
 
   /* ---------- ENTRADA DE SECCIONES ---------- */
   $$('.reveal').forEach(sec => [...sec.children].forEach((c, i) => c.style.setProperty('--d', (i * .1).toFixed(2) + 's')));
